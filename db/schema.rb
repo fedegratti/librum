@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_08_184042) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_08_191752) do
+  create_table "books", force: :cascade do |t|
+    t.string "author", null: false
+    t.datetime "created_at", null: false
+    t.string "genre", null: false
+    t.string "isbn", null: false
+    t.string "title", null: false
+    t.integer "total_copies", default: 1, null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "ip_address"
