@@ -8,6 +8,11 @@ RSpec.describe User, type: :model do
       expect(user).to be_valid
     end
 
+    it 'is not valid without a name' do
+      user.name = nil
+      expect(user).not_to be_valid
+    end
+
     it 'is not valid without an email address' do
       user.email_address = nil
       expect(user).not_to be_valid
