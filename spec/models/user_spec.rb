@@ -29,6 +29,18 @@ RSpec.describe User, type: :model do
     end
   end
 
+  describe 'roles' do
+    it 'can be a member' do
+      user.role = :member
+      expect(user.role).to eq('member')
+    end
+
+    it 'can be a librarian' do
+      user.role = :librarian
+      expect(user.role).to eq('librarian')
+    end
+  end
+
   describe 'factory' do
     it 'has a valid factory' do
       expect(user).to be_valid
