@@ -7,4 +7,6 @@ class User < ApplicationRecord
   validates :name, presence: true
   validates :email_address, presence: true, uniqueness: true
   validates :password_digest, length: { minimum: 8 }
+
+  enum :role, [ :member, :librarian ], default: :member
 end
