@@ -1,24 +1,45 @@
-# README
+# Librium
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+**Librium** is a lightweight library management system built with Ruby on Rails. It provides an intuitive way for librarians to manage books and for members to borrow and track them, with a focus on simplicity, clarity, and maintainability.
 
-Things you may want to cover:
+## Tech Stack
 
-* Ruby version
+* Ruby 3.4.x
+* Rails 8.1.x
+* PostgreSQL
+* RSpec
 
-* System dependencies
+## Setup
 
-* Configuration
+```bash
+# Clone the repository
+git clone https://github.com/fedegratti/librium.git
+cd librium
 
-* Database creation
+# Install dependencies
+bundle install
 
-* Database initialization
+# Setup database
+rails db:create db:migrate db:seed
 
-* How to run the test suite
+# Run the server
+rails server
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+## Run Tests
 
-* Deployment instructions
+```bash
+bundle exec rspec
+```
 
-* ...
+## User Stories
+
+Check out the [User Stories](docs/user_stories.md) for a detailed breakdown of the features and functionality implemented in this project.
+
+## Domain Model
+
+![Domain Model](docs/domain_model.jpg)
+
+## License
+
+MIT
