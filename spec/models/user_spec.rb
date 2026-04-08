@@ -1,5 +1,32 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  let(:user) { FactoryBot.build(:user) }
+
+  describe 'validations' do
+    it 'is valid with valid attributes' do
+      expect(user).to be_valid
+    end
+
+    it 'is not valid without an email address' do
+      user.email_address = nil
+      expect(user).not_to be_valid
+    end
+
+    it 'is not valid with a duplicate email address' do
+      FactoryBot.create(:user, email_address: user.email_address)
+      expect(user).not_to be_valid
+    end
+
+    it 'is not valid with a short password' do
+      user.password_digest = 'short'
+      expect(user).not_to be_valid
+    end
+  end
+
+  describe 'factory' do
+    it 'has a valid factory' do
+      expect(user).to be_valid
+    end
+  end
 end
