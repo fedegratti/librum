@@ -18,7 +18,7 @@ class Borrowing < ApplicationRecord
   end
 
   def overdue?
-    !returned? && due_date < Date.current
+    !returned? && due_date < Time.current
   end
 
   private

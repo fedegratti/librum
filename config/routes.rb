@@ -14,6 +14,11 @@ Rails.application.routes.draw do
           get :search
         end
       end
+      resources :borrowings, only: %i[index create] do
+        member do
+          patch :return
+        end
+      end
     end
   end
 
