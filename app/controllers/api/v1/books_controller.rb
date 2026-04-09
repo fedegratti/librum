@@ -3,19 +3,17 @@ class Api::V1::BooksController < ApplicationController
 
   def index
     @books = policy_scope(Book)
-    render json: @books
   end
 
   def search
     @books = policy_scope(Book).search(params[:q])
-    render json: @books
   end
 
   def create
     @book = Book.new(book_params)
     authorize @book
     if @book.save
-      render json: @book, status: :created
+      render :create, status: :created
     else
       render json: @book.errors, status: :unprocessable_entity
     end
@@ -24,7 +22,7 @@ class Api::V1::BooksController < ApplicationController
   def update
     authorize @book
     if @book.update(book_params)
-      render json: @book
+      render :update
     else
       render json: @book.errors, status: :unprocessable_entity
     end

@@ -3,16 +3,6 @@ class Api::V1::BorrowingsController < ApplicationController
 
   def index
     @borrowings = policy_scope(Borrowing).active.includes(:book)
-    render json: @borrowings.map { |b|
-      {
-        id: b.id,
-        book_id: b.book_id,
-        book_title: b.book.title,
-        borrowed_at: b.borrowed_at,
-        due_date: b.due_date,
-        overdue: b.overdue?
-      }
-    }
   end
 
   def create
@@ -22,12 +12,7 @@ class Api::V1::BorrowingsController < ApplicationController
     authorize @borrowing
 
     if @borrowing.save
-      render json: {
-        id: @borrowing.id,
-        book_id: @borrowing.book_id,
-        borrowed_at: @borrowing.borrowed_at,
-        due_date: @borrowing.due_date
-      }, status: :created
+      render :create, status: :created
     else
       render json: @borrowing.errors, status: :unprocessable_entity
     end
@@ -36,7 +21,6 @@ class Api::V1::BorrowingsController < ApplicationController
   def return
     authorize @borrowing
     @borrowing.update!(returned_at: Time.current)
-    render json: { id: @borrowing.id, returned_at: @borrowing.returned_at }
   end
 
   private
