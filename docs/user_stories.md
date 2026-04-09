@@ -4,7 +4,6 @@
 
 - As a new user, I want to sign up for an account so I can start using the library as a Member.
 - As a user, I want to log in and log out so my account stays secure.
-- As a Librarian, I want to promote a Member to Librarian so I can control who gets to manage books.
 
 ## Book Management
 
