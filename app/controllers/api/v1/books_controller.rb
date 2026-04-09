@@ -6,6 +6,11 @@ class Api::V1::BooksController < ApplicationController
     render json: @books
   end
 
+  def search
+    @books = policy_scope(Book).search(params[:q])
+    render json: @books
+  end
+
   def create
     @book = Book.new(book_params)
     authorize @book
