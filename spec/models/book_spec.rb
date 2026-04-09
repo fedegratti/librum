@@ -39,6 +39,33 @@ RSpec.describe Book, type: :model do
     end
   end
 
+  describe 'scopes' do
+    describe '.search' do
+      let!(:ruby_book)  { FactoryBot.create(:book, title: "The Ruby Way", author: "Fulton", genre: "Programming") }
+      let!(:clean_book) { FactoryBot.create(:book, title: "Clean Code", author: "Martin", genre: "Software") }
+
+      it 'finds books by title' do
+        expect(Book.search("Ruby")).to contain_exactly(ruby_book)
+      end
+
+      it 'finds books by author' do
+        expect(Book.search("Martin")).to contain_exactly(clean_book)
+      end
+
+      it 'finds books by genre' do
+        expect(Book.search("Programming")).to contain_exactly(ruby_book)
+      end
+
+      it 'is case-insensitive' do
+        expect(Book.search("ruby")).to contain_exactly(ruby_book)
+      end
+
+      it 'returns empty when no match' do
+        expect(Book.search("nonexistent")).to be_empty
+      end
+    end
+  end
+
   describe 'factory' do
     it 'has a valid factory' do
       expect(book).to be_valid
