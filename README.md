@@ -1,6 +1,6 @@
-# Librium
+# Librum
 
-**Librium** is a lightweight library management system built with Ruby on Rails. It provides an intuitive way for librarians to manage books and for members to borrow and track them, with a focus on simplicity, clarity, and maintainability.
+**Librum** is a lightweight library management system built with Ruby on Rails. It provides an intuitive way for librarians to manage books and for members to borrow and track them, with a focus on simplicity, clarity, and maintainability.
 
 ## Tech Stack
 
@@ -13,17 +13,17 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/fedegratti/librium.git
-cd librium
+git clone https://github.com/fedegratti/librum.git
+cd librum
 
 # Install dependencies
 bundle install
 
 # Setup database
-rails db:create db:migrate db:seed
+./bin/rails db:create db:migrate db:seed
 
 # Run the server
-rails server
+./bin/rails server
 ```
 
 ## Run Tests
@@ -31,6 +31,11 @@ rails server
 ```bash
 bundle exec rspec
 ```
+
+## API Endpoints Postman collection
+
+You can import the following Postman collection to test the API endpoints:
+[librum_api.postman_collection.json](docs/librum_api.postman_collection.json)
 
 ## User Stories
 
