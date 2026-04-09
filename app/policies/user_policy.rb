@@ -28,10 +28,4 @@ class UserPolicy < ApplicationPolicy
   def destroy?
     librarian? || user == record
   end
-
-  private
-
-  def librarian?
-    user.librarian?
-  end
 end
