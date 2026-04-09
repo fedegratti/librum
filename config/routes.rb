@@ -9,6 +9,7 @@ Rails.application.routes.draw do
 
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
+      resource :registration, only: :create
       resources :books, only: %i[index create update destroy] do
         collection do
           get :search
