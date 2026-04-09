@@ -46,6 +46,32 @@ RSpec.describe "Api::V1::Books", type: :request do
     end
   end
 
+  describe "GET /search" do
+    let!(:ruby_book)   { create(:book, title: "The Ruby Way", author: "Fulton", genre: "Programming") }
+    let!(:other_book)  { create(:book, title: "Clean Code", author: "Martin", genre: "Programming") }
+
+    it "returns books matching by title" do
+      get search_api_v1_books_url, params: { q: "Ruby" }, headers: sign_in(member)
+      expect(response).to be_successful
+      expect(JSON.parse(response.body).map { |b| b["id"] }).to contain_exactly(ruby_book.id)
+    end
+
+    it "returns books matching by author" do
+      get search_api_v1_books_url, params: { q: "Martin" }, headers: sign_in(member)
+      expect(JSON.parse(response.body).map { |b| b["id"] }).to contain_exactly(other_book.id)
+    end
+
+    it "returns books matching by genre" do
+      get search_api_v1_books_url, params: { q: "Programming" }, headers: sign_in(member)
+      expect(JSON.parse(response.body).map { |b| b["id"] }).to contain_exactly(ruby_book.id, other_book.id)
+    end
+
+    it "returns empty when no match" do
+      get search_api_v1_books_url, params: { q: "nonexistent" }, headers: sign_in(member)
+      expect(JSON.parse(response.body)).to be_empty
+    end
+  end
+
   describe "DELETE /destroy" do
     it "destroys the requested book" do
       book
