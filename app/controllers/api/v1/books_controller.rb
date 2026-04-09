@@ -15,7 +15,7 @@ class Api::V1::BooksController < ApplicationController
     if @book.save
       render :create, status: :created
     else
-      render json: @book.errors, status: :unprocessable_entity
+      render json: @book.errors, status: :unprocessable_content
     end
   end
 
@@ -24,7 +24,7 @@ class Api::V1::BooksController < ApplicationController
     if @book.update(book_params)
       render :update
     else
-      render json: @book.errors, status: :unprocessable_entity
+      render json: @book.errors, status: :unprocessable_content
     end
   end
 

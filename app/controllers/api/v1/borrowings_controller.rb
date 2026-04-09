@@ -14,7 +14,7 @@ class Api::V1::BorrowingsController < ApplicationController
     if @borrowing.save
       render :create, status: :created
     else
-      render json: @borrowing.errors, status: :unprocessable_entity
+      render json: @borrowing.errors, status: :unprocessable_content
     end
   end
 

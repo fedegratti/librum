@@ -8,7 +8,7 @@ class Api::V1::RegistrationsController < ApplicationController
       start_new_session_for @user
       render :create, status: :created
     else
-      render json: @user.errors, status: :unprocessable_entity
+      render json: @user.errors, status: :unprocessable_content
     end
   end
 

@@ -62,7 +62,7 @@ RSpec.describe "Api::V1::Borrowings", type: :request do
       post api_v1_borrowings_url,
         params: { borrowing: { book_id: book.id } },
         headers: sign_in(member)
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "rejects borrowing when no copies available" do
@@ -71,7 +71,7 @@ RSpec.describe "Api::V1::Borrowings", type: :request do
       post api_v1_borrowings_url,
         params: { borrowing: { book_id: book.id } },
         headers: sign_in(member)
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "allows borrowing after a previous borrowing was returned" do

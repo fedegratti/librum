@@ -38,32 +38,32 @@ RSpec.describe "Api::V1::Registrations", type: :request do
       }.to change(Session, :count).by(1)
     end
 
-    it "returns unprocessable_entity when name is missing" do
+    it "returns unprocessable_content when name is missing" do
       post api_v1_registration_url, params: {
         registration: { email_address: "jane@example.com", password: "password123", password_confirmation: "password123" }
       }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
-    it "returns unprocessable_entity when email is missing" do
+    it "returns unprocessable_content when email is missing" do
       post api_v1_registration_url, params: {
         registration: { name: "Jane Doe", password: "password123", password_confirmation: "password123" }
       }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
-    it "returns unprocessable_entity when password is missing" do
+    it "returns unprocessable_content when password is missing" do
       post api_v1_registration_url, params: {
         registration: { name: "Jane Doe", email_address: "jane@example.com" }
       }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
-    it "returns unprocessable_entity when email is already taken" do
+    it "returns unprocessable_content when email is already taken" do
       create(:user, email_address: "jane@example.com")
 
       post api_v1_registration_url, params: valid_params
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "does not require authentication" do
