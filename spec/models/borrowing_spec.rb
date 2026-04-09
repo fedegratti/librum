@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Borrowing, type: :model do
   let(:member) { create(:user, role: :member) }
   let(:book)   { create(:book, total_copies: 3) }
-  let(:borrowing) { build(:borrowing, user: member, book: book, borrowed_at: Date.current, returned_at: nil) }
+  let(:borrowing) { build(:borrowing, user: member, book: book, borrowed_at: Time.current, returned_at: nil) }
 
   describe 'associations' do
     it { is_expected.to belong_to(:user) }
@@ -21,22 +21,22 @@ RSpec.describe Borrowing, type: :model do
     end
 
     it 'does not allow borrowing the same book twice while still active' do
-      create(:borrowing, user: member, book: book, borrowed_at: Date.current, returned_at: nil)
-      duplicate = build(:borrowing, user: member, book: book, borrowed_at: Date.current, returned_at: nil)
+      create(:borrowing, user: member, book: book, borrowed_at: Time.current, returned_at: nil)
+      duplicate = build(:borrowing, user: member, book: book, borrowed_at: Time.current, returned_at: nil)
       expect(duplicate).not_to be_valid
       expect(duplicate.errors[:book_id]).to include('has already been borrowed by this user')
     end
 
     it 'allows borrowing the same book again after returning it' do
       create(:borrowing, user: member, book: book, borrowed_at: 1.month.ago, returned_at: 1.week.ago)
-      new_borrowing = build(:borrowing, user: member, book: book, borrowed_at: Date.current, returned_at: nil)
+      new_borrowing = build(:borrowing, user: member, book: book, borrowed_at: Time.current, returned_at: nil)
       expect(new_borrowing).to be_valid
     end
 
     it 'does not allow borrowing when no copies are available' do
       book.update!(total_copies: 1)
-      create(:borrowing, user: create(:user), book: book, borrowed_at: Date.current, returned_at: nil)
-      borrowing = build(:borrowing, user: member, book: book, borrowed_at: Date.current, returned_at: nil)
+      create(:borrowing, user: create(:user), book: book, borrowed_at: Time.current, returned_at: nil)
+      borrowing = build(:borrowing, user: member, book: book, borrowed_at: Time.current, returned_at: nil)
       expect(borrowing).not_to be_valid
       expect(borrowing.errors[:base]).to include('no copies available')
     end
@@ -50,14 +50,14 @@ RSpec.describe Borrowing, type: :model do
 
   describe '#due_date' do
     it 'returns 2 weeks from the borrowed_at date' do
-      borrowing.borrowed_at = Date.new(2026, 4, 1)
-      expect(borrowing.due_date).to eq(Date.new(2026, 4, 15))
+      borrowing.borrowed_at = Time.zone.local(2026, 4, 1)
+      expect(borrowing.due_date).to eq(Time.zone.local(2026, 4, 15))
     end
   end
 
   describe '#returned?' do
     it 'returns true when returned_at is present' do
-      borrowing.returned_at = Date.current
+      borrowing.returned_at = Time.current
       expect(borrowing).to be_returned
     end
 
@@ -69,26 +69,26 @@ RSpec.describe Borrowing, type: :model do
 
   describe '#overdue?' do
     it 'returns true when active and past due date' do
-      borrowing.borrowed_at = 3.weeks.ago.to_date
+      borrowing.borrowed_at = 3.weeks.ago
       borrowing.returned_at = nil
       expect(borrowing).to be_overdue
     end
 
     it 'returns false when still within due period' do
-      borrowing.borrowed_at = 1.week.ago.to_date
+      borrowing.borrowed_at = 1.week.ago
       borrowing.returned_at = nil
       expect(borrowing).not_to be_overdue
     end
 
     it 'returns false when already returned even if past due' do
-      borrowing.borrowed_at = 3.weeks.ago.to_date
-      borrowing.returned_at = Date.current
+      borrowing.borrowed_at = 3.weeks.ago
+      borrowing.returned_at = Time.current
       expect(borrowing).not_to be_overdue
     end
   end
 
   describe 'scopes' do
-    let!(:active_borrowing)   { create(:borrowing, user: member, book: book, borrowed_at: Date.current, returned_at: nil) }
+    let!(:active_borrowing)   { create(:borrowing, user: member, book: book, borrowed_at: Time.current, returned_at: nil) }
     let!(:returned_borrowing) { create(:borrowing, user: create(:user), book: create(:book), borrowed_at: 1.month.ago, returned_at: 1.week.ago) }
     let!(:overdue_borrowing)  { create(:borrowing, user: create(:user), book: create(:book), borrowed_at: 3.weeks.ago, returned_at: nil) }
 
